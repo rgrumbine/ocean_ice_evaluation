@@ -91,11 +91,11 @@ class nsr(plotting_regions):
 
 class ross(plotting_regions):
   def __init__(self):
-      self.figsize=(8,4)
+      self.figsize=(8,6)
       self.xlocs  = list(range(-180,181,15))
       self.ylocs  = list(range(-80,-45, 5))
       self.extent = [150, 210, -80, -55]
       self.central_longitude = 180.
-      self.true_scale_latitude = -65.0
+      self.true_scale_latitude = -70.0
       self.mpro = 'sps'
 

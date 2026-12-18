@@ -12,7 +12,7 @@ CXX=icpx
 
 #opts = -Wall -O2 -DLINUX -DDEBUG
 ccopts = -Wall -O2 -DLINUX -std=c++20
-mmabopts = -I ../../../mmablib/include ../../../mmablib/libombf_4.a 
+mmabopts = -I /u/robert.grumbine/rgops/mmablib/include /u/robert.grumbine/rgops/mmablib/libombf_4.a 
 opts = $(ccopts) $(mmabopts)
 
 finds = find_edge_ncep find_edge_ims find_edge_cfsv2 find_edge_cice find_edge_consortium find_edge_nrl find_edge_nsidc_north find_edge_nsidc_south find_edge_ufs

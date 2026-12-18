@@ -1,0 +1,19 @@
+#!/bin/bash 
+###WCOSS2
+#PBS -N gross
+#PBS -o gross
+#PBS -j oe
+#PBS -A ICE-DEV
+#PBS -q dev_transfer
+#PBS -l walltime=0:05:00
+#PBS -l select=1:ncpus=1
+
+#module load prod_envir
+
+tag=`date +"%Y%m%d"`
+TARGET=rgrumbine@emcrzdm:
+base='rgweb/'
+
+cd $HOME/noscrub/model_intercompare/gross/ufs_cice/ufs_cice
+scp -p *${tag}*.png ${TARGET}$base/ice/gross/ufs_cice
+scp -p *.s          ${TARGET}$base/ice/gross/ufs_cice

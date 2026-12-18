@@ -55,13 +55,13 @@ do
   cat ${model}.*.$level.$fhr.results > all.${model}.$fhr
 done
 
-python3 $GDIR/graphics/plot_errs.py all.$model all.$model 12. $tag
+python3 $GDIR/graphics/plot_errs.py all.$model all.$model 12. $end
 
 python3 $GDIR/exceptions/exceptions.py $GDIR/exceptions/physical.exceptions.$model all.$model > nonphysical.$model
-python3 $GDIR/graphics/plot_errs.py nonphysical.$model nonphysical.$model 12. $tag
+python3 $GDIR/graphics/plot_errs.py nonphysical.$model nonphysical.$model 12. $end
 
 python3 $GDIR/exceptions/exceptions.py $GDIR/exceptions/known.errors nonphysical.$model > unknown.$model
-python3 $GDIR/graphics/plot_errs.py unknown.$model unknown.$model 12. $tag
+python3 $GDIR/graphics/plot_errs.py unknown.$model unknown.$model 12. $end
 
 
 # ------------------ plot by parameter
@@ -72,7 +72,7 @@ fi
 for f in *.s
 do
   if [ -s $f ] ; then
-    python3 $GDIR/graphics/plot_errs.py $f $f 12 $tag
+    python3 $GDIR/graphics/plot_errs.py $f $f 12 $end
   fi
 done
 mv *.png *.s $model

@@ -146,8 +146,9 @@ def erradius(ilat1, ilon1, ilat2, ilon2, flat1, flon1, flat2, flon2, fdist, odis
       rms  += delta*delta
       count += 1
 
-    mean /= count
-    rms /= count
-    rms = sqrt(rms)
+    if count > 0:
+      mean /= count
+      rms /= count
+      rms = sqrt(rms)
 
     return mean, rms

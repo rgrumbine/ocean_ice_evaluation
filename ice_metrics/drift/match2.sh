@@ -19,12 +19,12 @@ tag=`$base/bin/dtgfix3 $tag`
 tag=`expr $tag - 1`
 tag=`$base/bin/dtgfix3 $tag`
 
-#tag=20261028
+tag=20261105 # date of buoy verification files
+
 INDIR=$IABPDIR/$tag/
 
-
 lead=8
-fcst=20261024
+fcst=20261020
 
 d=0
 end=$tag
@@ -36,7 +36,7 @@ do
 done
 echo data through $tag forecasts through $end
 
-#set -x
+set -x
 while [ $fcst -le $end ]
 do
   echo forecasts from $fcst
@@ -44,7 +44,8 @@ do
   if [ $? -ne 0 ] ; then
     echo could not cd to $fcst
   else
-    time python3 $EXDIR/match2.py $tag $lead $OUTDIR $OUTDIR/$fcst $INDIR/*.out > match2.verf 
+    #time python3 $EXDIR/match2.py $tag $lead $OUTDIR $OUTDIR/$fcst $INDIR/*.out > match2.verf 
+    time python3 $EXDIR/idelta.py $tag $lead $OUTDIR $OUTDIR/$fcst $INDIR/*.out > match2.verf 
   fi 
 
   fcst=`expr $fcst + 1`

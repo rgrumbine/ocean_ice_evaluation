@@ -44,7 +44,7 @@ base = sys.argv[3]
 fname = base+'/'+sys.argv[1]+'/drift_f024.nc' # don't use 00 as that isn't available for GFS
 if (not os.path.exists(fname)):
     print("could not find ",fname)
-    print(sys.argv[1], sys.argv[3], fname)
+    print('arg1',sys.argv[1], 'arg3',sys.argv[3], 'fname', fname)
     sys.exit(1)
 
 fcsts = netCDF4.Dataset(fname,"r")
@@ -75,7 +75,7 @@ for fin in sys.argv[5:]:
   try:
     fbuoy  = open(fin, "r", encoding='utf-8')
   except:
-    print("could not open input")
+    print("could not open input",fin)
     sys.exit(1)
   w1 = fin.split('/')
   words = w1[-1].split('.')
